@@ -87,6 +87,20 @@ curl -fsSL https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sy
 - **Logi Options+** kann installiert bleiben. Das Programm prüft jede Antwort doppelt, daher stören sich die beiden nicht.
 - **Ein Gerät fehlt in `list`.** Bewege die Maus oder drücke eine Taste, um das Gerät aufzuwecken, und führe `list` erneut aus.
 
+## Häufige Fragen
+
+**Wie wechsle ich Logitech-Maus und -Tastatur gleichzeitig mit einer Taste?**
+Installiere easy-switch-sync auf jedem Computer und drücke Easy-Switch 1, 2 oder 3 auf der Tastatur. Die Maus wechselt automatisch auf denselben Kanal.
+
+**Meine MX Master wechselt nicht mit, wenn ich Easy-Switch auf der MX Keys drücke. Ist das ein Fehler?**
+Nein. Logitech-Geräte wechseln den Host unabhängig voneinander; Logi Options+ verbindet sie nur über Flow (Netzwerk nötig, Cursor an den Bildschirmrand). easy-switch-sync ergänzt die fehlende Verbindung.
+
+**Ist das eine Alternative zu Logi Flow?**
+Ja, für alle, die per Taste wechseln wollen. Es funktioniert ohne Netzwerk und mit Computern in verschiedenen Netzen.
+
+**Welche Geräte werden unterstützt?**
+Getestet: MX Keys for Mac + MX Master 3. Andere Logitech-Multi-Device-Tastaturen (MX Keys, MX Keys S, MX Keys Mini, MX Mechanical) und Mäuse mit Easy-Switch (MX Master 2S / 3 / 3S, MX Anywhere 2S / 3 / 3S) sollten ebenfalls funktionieren. Rückmeldungen sind willkommen.
+
 ## Funktionsweise
 
 Logitech-Geräte sprechen ein Protokoll namens HID++ 2.0. easy-switch-sync nutzt zwei seiner Funktionen:

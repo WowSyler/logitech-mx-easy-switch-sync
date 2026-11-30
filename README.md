@@ -87,6 +87,26 @@ curl -fsSL https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sy
 - **Logi Options+** can stay installed. The program checks every reply twice, so the two do not interfere.
 - **A device is missing from `list`.** Move the mouse or press a key to wake it up, then run `list` again.
 
+## FAQ
+
+**How do I switch my Logitech mouse and keyboard together with one button?**
+Install easy-switch-sync on every computer, then press Easy-Switch 1, 2 or 3 on the keyboard. The mouse switches to the same channel automatically.
+
+**My MX Master does not switch when I press Easy-Switch on my MX Keys. Is that a bug?**
+No. By design, Logitech devices switch hosts independently, and Logi Options+ only links them through Flow (which needs a network and moving the cursor to the screen edge). easy-switch-sync adds the missing link.
+
+**Is this a Logi Flow alternative?**
+Yes, for people who want key-based switching. It works without a network, across different networks, and with computers that cannot see each other.
+
+**Does it work with a Logi Bolt receiver, a Unifying receiver or Bluetooth?**
+Unifying is tested. Bolt and Bluetooth use the same HID++ 2.0 protocol and are supported in the code; reports are welcome.
+
+**Which devices are supported?**
+Tested: MX Keys for Mac + MX Master 3. It should work with other Logitech multi-device keyboards whose Easy-Switch keys can be diverted (MX Keys, MX Keys S, MX Keys Mini, MX Mechanical) and Logitech mice with Easy-Switch (MX Master 2S / 3 / 3S, MX Anywhere 2S / 3 / 3S). Please report what works.
+
+**Is this a software KVM switch?**
+In effect, yes: a tiny software KVM for Logitech multi-device keyboards and mice, without extra hardware. Screens are not switched.
+
 ## How it works
 
 Logitech devices speak a protocol called HID++ 2.0. easy-switch-sync uses two of its features:

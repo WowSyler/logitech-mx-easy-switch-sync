@@ -87,6 +87,20 @@ curl -fsSL https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sy
 - **Logi Options+** peut rester installé. Le programme vérifie chaque réponse deux fois, donc les deux ne se gênent pas.
 - **Un appareil manque dans `list`.** Bougez la souris ou appuyez sur une touche pour le réveiller, puis relancez `list`.
 
+## Questions fréquentes
+
+**Comment basculer la souris et le clavier Logitech en même temps avec une seule touche ?**
+Installez easy-switch-sync sur chaque ordinateur, puis appuyez sur Easy-Switch 1, 2 ou 3 sur le clavier. La souris passe automatiquement sur le même canal.
+
+**Ma MX Master ne bascule pas quand j'appuie sur Easy-Switch sur le MX Keys. Est-ce un bug ?**
+Non. Les appareils Logitech changent d'hôte indépendamment ; Logi Options+ ne les relie que via Flow (réseau requis, curseur au bord de l'écran). easy-switch-sync ajoute ce lien manquant.
+
+**Est-ce une alternative à Logi Flow ?**
+Oui, pour ceux qui préfèrent basculer par touche. Il fonctionne sans réseau et avec des ordinateurs sur des réseaux différents.
+
+**Quels appareils sont compatibles ?**
+Testé : MX Keys for Mac + MX Master 3. Les autres claviers Logitech multi-appareils (MX Keys, MX Keys S, MX Keys Mini, MX Mechanical) et les souris avec Easy-Switch (MX Master 2S / 3 / 3S, MX Anywhere 2S / 3 / 3S) devraient fonctionner. Les retours sont les bienvenus.
+
 ## Fonctionnement
 
 Les appareils Logitech utilisent un protocole appelé HID++ 2.0. easy-switch-sync se sert de deux de ses fonctions :

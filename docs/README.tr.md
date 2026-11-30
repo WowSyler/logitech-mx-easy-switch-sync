@@ -87,6 +87,26 @@ curl -fsSL https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sy
 - **Logi Options+** kurulu kalabilir. Program her cevabı iki kez doğruladığı için ikisi birbirini bozmaz.
 - **`list` çıktısında bir cihaz eksik.** Mouse'u oynatarak veya bir tuşa basarak cihazı uyandır, sonra `list` komutunu tekrar çalıştır.
 
+## Sık sorulan sorular
+
+**Logitech klavye ve mouse'u tek tuşla aynı anda nasıl değiştiririm?**
+easy-switch-sync'i her bilgisayara kur, sonra klavyede Easy-Switch 1, 2 veya 3'e bas. Mouse da otomatik olarak aynı kanala geçer.
+
+**MX Keys'te Easy-Switch'e basınca MX Master mouse geçmiyor. Bu bir hata mı?**
+Hayır. Logitech cihazları kanalı birbirinden bağımsız değiştirir. Logi Options+ ikisini yalnızca Flow ile bağlar; Flow için ağ gerekir ve imleci ekran kenarına götürmen gerekir. easy-switch-sync eksik olan bu bağlantıyı ekler.
+
+**Bu bir Logi Flow alternatifi mi?**
+Evet, tuşla geçiş isteyenler için. Ağ gerekmez; farklı ağlardaki ve birbirini göremeyen bilgisayarlarla da çalışır.
+
+**Logi Bolt alıcı, Unifying alıcı veya Bluetooth ile çalışır mı?**
+Unifying test edildi. Bolt ve Bluetooth aynı HID++ 2.0 protokolünü kullanır ve kodda destekleniyor; geri bildirim bekliyoruz.
+
+**Hangi cihazlar destekleniyor?**
+Test edilen: MX Keys for Mac + MX Master 3. Easy-Switch tuşları yönlendirilebilen diğer Logitech klavyelerle (MX Keys, MX Keys S, MX Keys Mini, MX Mechanical) ve Easy-Switch'li Logitech mouse'larla (MX Master 2S / 3 / 3S, MX Anywhere 2S / 3 / 3S) çalışması beklenir. Çalışanları bildirirsen listeye ekleriz.
+
+**Bu bir yazılım KVM switch mi?**
+Pratikte evet: Logitech çoklu cihaz klavye ve mouse'lar için, ek donanım gerektirmeyen küçük bir yazılım KVM. Ekranları değiştirmez.
+
 ## Nasıl çalışır
 
 Logitech cihazlar HID++ 2.0 adlı bir protokol kullanır. easy-switch-sync bu protokolün iki özelliğini kullanır:

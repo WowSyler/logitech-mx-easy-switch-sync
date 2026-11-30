@@ -87,6 +87,20 @@ curl -fsSL https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sy
 - **Logi Options+** puede seguir instalado. El programa comprueba cada respuesta dos veces, así que no interfieren entre sí.
 - **Falta un dispositivo en `list`.** Mueve el ratón o pulsa una tecla para despertarlo y vuelve a ejecutar `list`.
 
+## Preguntas frecuentes
+
+**¿Cómo cambio el ratón y el teclado Logitech a la vez con una sola tecla?**
+Instala easy-switch-sync en cada ordenador y pulsa Easy-Switch 1, 2 o 3 en el teclado. El ratón pasa automáticamente al mismo canal.
+
+**Mi MX Master no cambia cuando pulso Easy-Switch en el MX Keys. ¿Es un error?**
+No. Los dispositivos Logitech cambian de equipo de forma independiente; Logi Options+ solo los enlaza mediante Flow (requiere red y llevar el cursor al borde de la pantalla). easy-switch-sync añade ese enlace que falta.
+
+**¿Es una alternativa a Logi Flow?**
+Sí, para quien prefiere cambiar con teclas. Funciona sin red y con ordenadores en redes distintas.
+
+**¿Qué dispositivos son compatibles?**
+Probado: MX Keys for Mac + MX Master 3. Deberían funcionar otros teclados Logitech multidispositivo (MX Keys, MX Keys S, MX Keys Mini, MX Mechanical) y ratones con Easy-Switch (MX Master 2S / 3 / 3S, MX Anywhere 2S / 3 / 3S). Se agradecen los informes.
+
 ## Cómo funciona
 
 Los dispositivos Logitech usan un protocolo llamado HID++ 2.0. easy-switch-sync utiliza dos de sus funciones:
