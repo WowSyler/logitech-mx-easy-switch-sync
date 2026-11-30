@@ -13,6 +13,31 @@ import threading
 import time
 import traceback
 
+
+def single_instance():
+    """Return a lock object if this is the only running daemon, else None.
+    Checked before anything heavy is imported, so a duplicate start costs almost nothing."""
+    if sys.platform == "win32":
+        import ctypes
+        k32 = ctypes.windll.kernel32
+        handle = k32.CreateMutexW(None, False, "Local\\EasySwitchSyncDaemon")
+        if k32.GetLastError() == 183:  # ERROR_ALREADY_EXISTS
+            return None
+        return handle
+    import fcntl
+    f = open(os.path.join(os.path.expanduser("~"), ".easy_switch_sync.lock"), "w")
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return None
+    return f
+
+
+if __name__ == "__main__":
+    _instance_lock = single_instance()
+    if _instance_lock is None:
+        sys.exit(0)  # already running
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hid  # noqa: E402
 import easyswitch as es  # noqa: E402
@@ -173,15 +198,33 @@ def windows_hotkeys():
                 log(traceback.format_exc())
 
 
+def supervised(fn):
+    """Run fn forever: if it ever returns or crashes, log it and start it again."""
+    def run():
+        while True:
+            try:
+                fn()
+                log(f"{fn.__name__} stopped, restarting")
+            except BaseException:
+                log(f"{fn.__name__} crashed, restarting:\n" + traceback.format_exc())
+            time.sleep(2)
+    return run
+
+
 def main():
-    log(f"started ({sys.platform})")
-    threading.Thread(target=watcher, daemon=True).start()
+    log(f"started ({sys.platform}, pid {os.getpid()})")
+    threading.Thread(target=supervised(watcher), daemon=True).start()
     if sys.platform == "win32":
         windows_hotkeys()
+        log("hotkey loop ended")
     else:
         while True:
             time.sleep(3600)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BaseException:
+        log("fatal:\n" + traceback.format_exc())
+    sys.exit(1)  # never a normal exit: the scheduler / launchd starts it again

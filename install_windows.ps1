@@ -5,6 +5,7 @@ $ErrorActionPreference = 'Stop'
 $Base = 'https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main'
 $Dir  = Join-Path $env:LOCALAPPDATA 'EasySwitchSync'
 $Lnk  = Join-Path ([Environment]::GetFolderPath('Startup')) 'EasySwitchSync.lnk'
+$Task = 'EasySwitchSync'
 
 function Get-Python {
     foreach ($c in 'python', 'py') {
@@ -27,7 +28,10 @@ if (-not $py) {
 $pyw = Join-Path (Split-Path $py) 'pythonw.exe'
 & $py -m pip install --user --quiet --disable-pip-version-check --upgrade hidapi
 
-# stop a running copy (also older versions)
+# stop a running copy (also older versions); remove the task first so it does not restart it
+if (Get-ScheduledTask -TaskName $Task -ErrorAction SilentlyContinue) {
+    Unregister-ScheduledTask -TaskName $Task -Confirm:$false
+}
 Get-CimInstance Win32_Process -Filter "Name like 'python%'" |
     Where-Object { $_.CommandLine -match 'easyswitch_daemon|logi_daemon' } |
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
@@ -37,14 +41,24 @@ foreach ($f in 'easyswitch.py', 'easyswitch_daemon.py') {
     Invoke-WebRequest "$Base/$f" -OutFile (Join-Path $Dir $f) -UseBasicParsing
 }
 
-# start with Windows
+# Start automatically with a Task Scheduler task (no admin rights needed):
+#  - at every login
+#  - restarted within 1 minute if it crashes
+#  - started again within 5 minutes if it was closed or killed
+#    (while it runs, the extra 5-minute triggers are ignored, so this costs nothing)
+if (Test-Path $Lnk) { Remove-Item $Lnk -Force }  # older versions used a Startup shortcut
 $daemon = Join-Path $Dir 'easyswitch_daemon.py'
-$sh = (New-Object -ComObject WScript.Shell).CreateShortcut($Lnk)
-$sh.TargetPath = $pyw
-$sh.Arguments = "`"$daemon`""
-$sh.WorkingDirectory = $Dir
-$sh.Save()
-Start-Process $pyw -ArgumentList "`"$daemon`"" -WorkingDirectory $Dir
+$me = "$env:USERDOMAIN\$env:USERNAME"
+$action = New-ScheduledTaskAction -Execute $pyw -Argument "`"$daemon`"" -WorkingDirectory $Dir
+$atLogon = New-ScheduledTaskTrigger -AtLogOn -User $me
+$every5 = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+    -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -StartWhenAvailable `
+    -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -Priority 5
+$principal = New-ScheduledTaskPrincipal -UserId $me -LogonType Interactive -RunLevel Limited
+Register-ScheduledTask -TaskName $Task -Action $action -Trigger $atLogon, $every5 -Settings $settings `
+    -Principal $principal -Description 'Easy-Switch Sync for Logitech MX: the mouse follows the keyboard.' -Force | Out-Null
+Start-ScheduledTask -TaskName $Task
 
 Write-Host ''
 Write-Host 'Installed. Devices found on this computer:'

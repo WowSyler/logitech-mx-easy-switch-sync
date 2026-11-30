@@ -32,6 +32,8 @@ cat > "$PLIST" <<EOF
   </array>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>ProcessType</key><string>Background</string>
   <key>StandardErrorPath</key><string>$DIR/stderr.log</string>
 </dict></plist>
 EOF

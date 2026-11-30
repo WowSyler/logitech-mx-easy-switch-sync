@@ -65,6 +65,27 @@ L'installateur télécharge deux fichiers Python, installe la bibliothèque `hid
 
 Les fichiers du programme se trouvent dans `%LOCALAPPDATA%\EasySwitchSync` (Windows) et `~/.easy-switch-sync` (macOS).
 
+## Fonctionne tout seul, en permanence
+
+Installez-le une fois ; vous n'aurez plus jamais à le lancer à la main.
+
+- **Démarre à l'ouverture de session.** Windows : une tâche du Planificateur de tâches nommée `EasySwitchSync`. macOS : un LaunchAgent.
+- **Redémarre tout seul.** En cas de plantage, il repart en 1 minute sous Windows et en 10 secondes sous macOS. S'il est fermé sous Windows, il revient en 5 minutes.
+- **Résiste à la veille, à la mise en veille prolongée et aux redémarrages.** Si le clavier se déconnecte puis se reconnecte, les touches sont recapturées automatiquement.
+- **Une seule copie tourne à la fois.**
+- **Aucun droit administrateur requis.**
+
+## Consommation de ressources
+
+Mesurée sous Windows 11 avec Python 3.14 :
+
+| | |
+|---|---|
+| CPU | ~0 % : environ 5 secondes de CPU en 3 heures (≈0,05 % d'un cœur) |
+| Mémoire | ~20 Mo |
+| Réseau | aucun |
+| Disque | seulement un petit fichier journal, 500 Ko au maximum |
+
 ## Désinstallation
 
 **Windows :**

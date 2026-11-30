@@ -65,6 +65,27 @@ Der Installer lädt zwei Python-Dateien herunter, installiert die Bibliothek `hi
 
 Die Programmdateien liegen in `%LOCALAPPDATA%\EasySwitchSync` (Windows) und `~/.easy-switch-sync` (macOS).
 
+## Läuft von selbst, immer
+
+Einmal installieren, nie wieder von Hand starten.
+
+- **Startet bei der Anmeldung.** Windows: eine Aufgabenplanung-Aufgabe namens `EasySwitchSync`. macOS: ein LaunchAgent.
+- **Startet sich selbst neu.** Nach einem Absturz läuft es unter Windows innerhalb von 1 Minute wieder, unter macOS innerhalb von 10 Sekunden. Wird es unter Windows beendet, ist es innerhalb von 5 Minuten zurück.
+- **Übersteht Standby, Ruhezustand und Neustarts.** Auch wenn die Tastatur die Verbindung trennt und wieder verbindet, werden die Tasten automatisch erneut übernommen.
+- **Es läuft immer nur eine Kopie.**
+- **Keine Administratorrechte nötig.**
+
+## Ressourcenverbrauch
+
+Gemessen unter Windows 11 mit Python 3.14:
+
+| | |
+|---|---|
+| CPU | ~0 %: etwa 5 Sekunden CPU-Zeit in 3 Stunden (≈0,05 % eines Kerns) |
+| Arbeitsspeicher | ~20 MB |
+| Netzwerk | keins |
+| Festplatte | nur eine kleine Logdatei, höchstens 500 KB |
+
 ## Deinstallation
 
 **Windows:**

@@ -65,6 +65,31 @@ Kurulum iki Python dosyasını indirir, `hidapi` kütüphanesini kurar, program�
 
 Program dosyaları `%LOCALAPPDATA%\EasySwitchSync` (Windows) ve `~/.easy-switch-sync` (macOS) klasörlerindedir.
 
+## Kendi kendine, sürekli çalışır
+
+Bir kez kurarsın, bir daha elle çalıştırman gerekmez.
+
+- **Oturum açılınca başlar.** Windows'ta `EasySwitchSync` adında bir Görev Zamanlayıcı görevi, macOS'ta bir LaunchAgent ile.
+- **Kendini yeniden başlatır.** Çökerse Windows'ta 1 dakika, macOS'ta 10 saniye içinde yeniden başlar. Windows'ta kapatılır veya sonlandırılırsa 5 dakika içinde geri gelir.
+- **Uyku, hazırda bekletme ve yeniden başlatmalardan etkilenmez.** Klavyenin bağlantısı kopup geri geldiğinde de tuşları otomatik olarak yeniden yakalar.
+- **Tek kopya çalışır.** İki kez başlatmak sorun çıkarmaz.
+- **Yönetici izni gerekmez.**
+
+Windows'ta çalışıp çalışmadığını görmek için `Get-ScheduledTask EasySwitchSync` komutunu çalıştır; durum `Running` olmalı.
+
+## Kaynak kullanımı
+
+Windows 11 ve Python 3.14 ile ölçüldü:
+
+| | |
+|---|---|
+| CPU | ~%0: 3 saatte toplam yaklaşık 5 saniye işlemci zamanı (tek çekirdeğin ≈%0,05'i) |
+| Bellek | ~20 MB |
+| Ağ | yok |
+| Disk | yalnızca küçük bir kayıt dosyası, en fazla 500 KB |
+
+Zamanının neredeyse tamamını tuşa basılmasını bekleyerek geçirir. 3 saniyede bir klavyeye çok küçük bir kontrol mesajı gönderir.
+
 ## Kaldırma
 
 **Windows:**

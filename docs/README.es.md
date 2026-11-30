@@ -65,6 +65,27 @@ El instalador descarga dos archivos de Python, instala la biblioteca `hidapi`, i
 
 Los archivos del programa están en `%LOCALAPPDATA%\EasySwitchSync` (Windows) y `~/.easy-switch-sync` (macOS).
 
+## Funciona solo, siempre
+
+Lo instalas una vez y no tienes que volver a iniciarlo a mano.
+
+- **Se inicia al iniciar sesión.** Windows: una tarea del Programador de tareas llamada `EasySwitchSync`. macOS: un LaunchAgent.
+- **Se reinicia solo.** Si falla, vuelve a arrancar en 1 minuto en Windows y en 10 segundos en macOS. Si se cierra en Windows, vuelve en 5 minutos.
+- **Resiste la suspensión, la hibernación y los reinicios.** Si el teclado se desconecta y se vuelve a conectar, recupera las teclas automáticamente.
+- **Solo se ejecuta una copia.**
+- **No necesita permisos de administrador.**
+
+## Consumo de recursos
+
+Medido en Windows 11 con Python 3.14:
+
+| | |
+|---|---|
+| CPU | ~0 %: unos 5 segundos de CPU en 3 horas (≈0,05 % de un núcleo) |
+| Memoria | ~20 MB |
+| Red | ninguna |
+| Disco | solo un pequeño archivo de registro, de 500 KB como máximo |
+
 ## Desinstalación
 
 **Windows:**

@@ -65,6 +65,31 @@ The installer downloads two Python files, installs the `hidapi` library, starts 
 
 The program files live in `%LOCALAPPDATA%\EasySwitchSync` (Windows) and `~/.easy-switch-sync` (macOS).
 
+## Runs by itself, always
+
+You install it once and never start it by hand again.
+
+- **Starts at login.** Windows: a Task Scheduler task named `EasySwitchSync`. macOS: a LaunchAgent.
+- **Restarts itself.** If it crashes it is started again within 1 minute on Windows and 10 seconds on macOS. If it is closed or killed on Windows, it comes back within 5 minutes.
+- **Survives sleep, hibernate and reboots.** It also survives the keyboard disconnecting and reconnecting, and the keys are captured again automatically.
+- **Only one copy runs.** Starting it twice is harmless.
+- **No admin rights needed.**
+
+To check that it is running on Windows, run `Get-ScheduledTask EasySwitchSync`; the state should be `Running`.
+
+## Resource usage
+
+Measured on Windows 11 with Python 3.14:
+
+| | |
+|---|---|
+| CPU | ~0%: about 5 seconds of CPU time over 3 hours (≈0.05% of one core) |
+| Memory | ~20 MB |
+| Network | none |
+| Disk | only a small log file, capped at 500 KB |
+
+It spends almost all of its time waiting for a key press. Every 3 seconds it sends a tiny check to the keyboard.
+
 ## Uninstall
 
 **Windows:**
