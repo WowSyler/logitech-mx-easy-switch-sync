@@ -1,4 +1,13 @@
-# easy-switch-sync
+<h1 align="center">🖱️⌨️ Easy-Switch Sync<br>Logitech MX klavye ve mouse'lar için</h1>
+
+<p align="center"><b>Logitech MX Keys · MX Master · MX Anywhere ve Easy-Switch özellikli diğer Logitech cihazlarla uyumlu</b></p>
+
+<p align="center">
+<img alt="Logitech MX" src="https://img.shields.io/badge/Logitech-MX%20series-00B8FC?style=for-the-badge&amp;logo=logitech&amp;logoColor=white">
+<img alt="Windows" src="https://img.shields.io/badge/Windows-supported-0078D4?style=for-the-badge&amp;logo=windows&amp;logoColor=white">
+<img alt="macOS" src="https://img.shields.io/badge/macOS-supported-000000?style=for-the-badge&amp;logo=apple&amp;logoColor=white">
+<img alt="License MIT" src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge">
+</p>
 
 [English](../README.md) · **Türkçe** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md)
 
@@ -32,13 +41,13 @@ Komutu her bilgisayarda, klavye ve mouse o bilgisayara bağlıyken çalıştır.
 **Windows** (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/install_windows.ps1 | iex
+irm https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main/install_windows.ps1 | iex
 ```
 
 **macOS** (Terminal):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/install_mac.sh | bash
+curl -fsSL https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main/install_mac.sh | bash
 ```
 
 Kurulum iki Python dosyasını indirir, `hidapi` kütüphanesini kurar, programı başlatır ve oturum açılışında otomatik başlayacak şekilde ayarlar. Sonunda bulduğu cihazları listeler. Klavyeni ve mouse'unu görmelisin.
@@ -61,13 +70,13 @@ Program dosyaları `%LOCALAPPDATA%\EasySwitchSync` (Windows) ve `~/.easy-switch-
 **Windows:**
 
 ```powershell
-irm https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/uninstall_windows.ps1 | iex
+irm https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main/uninstall_windows.ps1 | iex
 ```
 
 **macOS:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/uninstall_mac.sh | bash
+curl -fsSL https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main/uninstall_mac.sh | bash
 ```
 
 ## Sorun giderme

@@ -1,9 +1,9 @@
 #!/bin/bash
 # easy-switch-sync - macOS installer
 # Usage (Terminal):
-#   curl -fsSL https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/install_mac.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main/install_mac.sh | bash
 set -e
-BASE='https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main'
+BASE='https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main'
 DIR="$HOME/.easy-switch-sync"
 LABEL="com.easyswitchsync.daemon"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"

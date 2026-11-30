@@ -1,6 +1,6 @@
 # easy-switch-sync - Windows uninstaller
 # Usage (PowerShell):
-#   irm https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/uninstall_windows.ps1 | iex
+#   irm https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main/uninstall_windows.ps1 | iex
 Get-CimInstance Win32_Process -Filter "Name like 'python%'" |
     Where-Object { $_.CommandLine -match 'easyswitch_daemon' } |
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force }

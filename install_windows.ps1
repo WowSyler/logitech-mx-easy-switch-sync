@@ -1,8 +1,8 @@
 # easy-switch-sync - Windows installer
 # Usage (PowerShell):
-#   irm https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/install_windows.ps1 | iex
+#   irm https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main/install_windows.ps1 | iex
 $ErrorActionPreference = 'Stop'
-$Base = 'https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main'
+$Base = 'https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main'
 $Dir  = Join-Path $env:LOCALAPPDATA 'EasySwitchSync'
 $Lnk  = Join-Path ([Environment]::GetFolderPath('Startup')) 'EasySwitchSync.lnk'
 

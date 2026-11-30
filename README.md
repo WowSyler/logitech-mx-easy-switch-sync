@@ -1,4 +1,13 @@
-# easy-switch-sync
+<h1 align="center">🖱️⌨️ Easy-Switch Sync<br>for Logitech MX keyboards &amp; mice</h1>
+
+<p align="center"><b>Compatible with Logitech MX Keys · MX Master · MX Anywhere · and other Logitech devices with Easy-Switch</b></p>
+
+<p align="center">
+<img alt="Logitech MX" src="https://img.shields.io/badge/Logitech-MX%20series-00B8FC?style=for-the-badge&amp;logo=logitech&amp;logoColor=white">
+<img alt="Windows" src="https://img.shields.io/badge/Windows-supported-0078D4?style=for-the-badge&amp;logo=windows&amp;logoColor=white">
+<img alt="macOS" src="https://img.shields.io/badge/macOS-supported-000000?style=for-the-badge&amp;logo=apple&amp;logoColor=white">
+<img alt="License MIT" src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge">
+</p>
 
 **English** · [Türkçe](docs/README.tr.md) · [Deutsch](docs/README.de.md) · [Español](docs/README.es.md) · [Français](docs/README.fr.md)
 
@@ -32,13 +41,13 @@ Run the command on each computer while the keyboard and mouse are connected to i
 **Windows** (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/install_windows.ps1 | iex
+irm https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main/install_windows.ps1 | iex
 ```
 
 **macOS** (Terminal):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/install_mac.sh | bash
+curl -fsSL https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main/install_mac.sh | bash
 ```
 
 The installer downloads two Python files, installs the `hidapi` library, starts the program and sets it to start automatically at login. At the end it lists the devices it found. You should see your keyboard and your mouse.
@@ -61,13 +70,13 @@ The program files live in `%LOCALAPPDATA%\EasySwitchSync` (Windows) and `~/.easy
 **Windows:**
 
 ```powershell
-irm https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/uninstall_windows.ps1 | iex
+irm https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main/uninstall_windows.ps1 | iex
 ```
 
 **macOS:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/uninstall_mac.sh | bash
+curl -fsSL https://raw.githubusercontent.com/WowSyler/logitech-mx-easy-switch-sync/main/uninstall_mac.sh | bash
 ```
 
 ## Troubleshooting
