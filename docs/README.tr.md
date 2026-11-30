@@ -1,0 +1,105 @@
+# easy-switch-sync
+
+[English](../README.md) · **Türkçe** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md)
+
+Logitech klavyende **Easy-Switch 1 / 2 / 3** tuşuna bas, **Logitech mouse'un da onunla birlikte geçsin**.
+
+Logitech klavye ve mouse'lar üç bilgisayarla eşleşebiliyor, ama her cihaz ayrı ayrı geçiyor: klavyede kanal tuşuna basıyorsun, sonra mouse'un altındaki tuşa basıyorsun. easy-switch-sync, mouse'un klavyeyi takip etmesini sağlayan küçük bir arka plan programı. Zaten alışık olduğun tuşları kullanıyor.
+
+- Yeni kısayol öğrenmek yok: klavyenin kendi Easy-Switch tuşlarını kullanır
+- Unifying / Bolt alıcısıyla da Bluetooth ile de çalışır
+- Windows ve macOS, karışık kurulumlar dahil (ör. 2× Windows + 1× Mac)
+- Hesap, ağ veya bulut gerekmez; cihazlarla doğrudan konuşur
+- Yaklaşık 300 satır Python, okuması kolay
+
+## Logi Flow'dan farkı
+
+Logi Flow (Logi Options+ içinde) imleci ekranın kenarına götürünce geçiş yapar ve tüm bilgisayarların aynı ağda olmasını ister. easy-switch-sync **tuş tabanlıdır**: kanal tuşuna basarsın, iki cihaz birlikte geçer. Ağ kullanılmaz. İkisini aynı anda kullanabilirsin.
+
+## Gereksinimler
+
+- Easy-Switch tuşları yazılıma yönlendirilebilen bir Logitech klavye. Test edilen: MX Keys for Mac. Diğer MX Keys modellerinin de çalışması muhtemel.
+- Easy-Switch özellikli bir Logitech mouse. Test edilen: MX Master 3. Diğer MX mouse'ların da çalışması muhtemel.
+- Her bilgisayarda iki cihaz da **aynı kanal numarasına** eşlenmiş olmalı. Örneğin A bilgisayarı klavyede de mouse'ta da kanal 1, B bilgisayarı ikisinde de kanal 2.
+- Python 3.8+ (yoksa Windows kurulumu kendisi kurar)
+
+## Kurulum
+
+easy-switch-sync, arasında geçiş yaptığın **her** bilgisayara kurulmalı. Geçiş komutunu her zaman ayrılan bilgisayar gönderir: mouse C bilgisayarına bağlandığında başka hiçbir bilgisayar ona ulaşamaz.
+
+Komutu her bilgisayarda, klavye ve mouse o bilgisayara bağlıyken çalıştır.
+
+**Windows** (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/install_windows.ps1 | iex
+```
+
+**macOS** (Terminal):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/install_mac.sh | bash
+```
+
+Kurulum iki Python dosyasını indirir, `hidapi` kütüphanesini kurar, programı başlatır ve oturum açılışında otomatik başlayacak şekilde ayarlar. Sonunda bulduğu cihazları listeler. Klavyeni ve mouse'unu görmelisin.
+
+> **macOS:** Hiç cihaz listelenmezse *Sistem Ayarları → Gizlilik ve Güvenlik → Giriş İzleme* bölümünü aç, `~/.easy-switch-sync/venv/bin/python3` dosyasını ekle (yolu yazmak için Cmd+Shift+G), sonra kurulumun ekrana yazdığı `launchctl kickstart` komutunu çalıştır.
+
+## Kullanım
+
+| İşlem | Sonuç |
+|---|---|
+| Klavyede Easy-Switch **1 / 2 / 3** | mouse ve klavye o kanala geçer |
+| **Ctrl + Alt + Shift + 1 / 2 / 3** (sadece Windows) | aynısı, yedek kısayol olarak |
+| `python easyswitch.py list` | cihazları ve şu anki kanallarını gösterir |
+| `python easyswitch.py 2` | komut satırından her şeyi kanal 2'ye geçirir |
+
+Program dosyaları `%LOCALAPPDATA%\EasySwitchSync` (Windows) ve `~/.easy-switch-sync` (macOS) klasörlerindedir.
+
+## Kaldırma
+
+**Windows:**
+
+```powershell
+irm https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/uninstall_windows.ps1 | iex
+```
+
+**macOS:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/uninstall_mac.sh | bash
+```
+
+## Sorun giderme
+
+- **Kayıt dosyası:** `~/easy_switch_sync.log` (Windows: `C:\Users\<kullanıcı>\easy_switch_sync.log`). Her tuş basışı ve geçiş buraya yazılır.
+- **Sadece klavye geçti.** Ayrıldığın bilgisayarda program çalışmıyor, ya da klavye geri geldikten hemen sonra tuşa bastın (program tuşları yaklaşık bir saniye içinde yeniden yakalar). O bilgisayardaki kayda bak.
+- **Cihazlar hemen geri döndü.** Hedef bilgisayar kapalı veya menzil dışında. Cihazlar kendiliğinden son çalışan kanala döner. Bu Logitech'in normal davranışı.
+- **Logi Options+** kurulu kalabilir. Program her cevabı iki kez doğruladığı için ikisi birbirini bozmaz.
+- **`list` çıktısında bir cihaz eksik.** Mouse'u oynatarak veya bir tuşa basarak cihazı uyandır, sonra `list` komutunu tekrar çalıştır.
+
+## Nasıl çalışır
+
+Logitech cihazlar HID++ 2.0 adlı bir protokol kullanır. easy-switch-sync bu protokolün iki özelliğini kullanır:
+
+1. **Special Keys & Mouse Buttons (0x1B04).** Program klavyenin Easy-Switch tuşlarını *yönlendirir*. Klavye kendi başına geçmek yerine tuş basışını yazılıma bildirir.
+2. **Change Host (0x1814).** Tuşa basılınca program "N kanalına geç" komutunu önce mouse'a, sonra klavyeye gönderir.
+
+Yönlendirme geçicidir. Program durunca veya klavye yeniden bağlanınca tuşlar normale döner, yani klavye hiçbir zaman kilitli kalmaz.
+
+## Test edilen cihazlar
+
+| Cihaz | Bağlantı | İşletim sistemi | Durum |
+|---|---|---|---|
+| MX Keys for Mac + MX Master 3 | Unifying alıcı | Windows 11 | ✅ çalışıyor |
+| Aynı cihazlar | Bluetooth | Windows / macOS | 🧪 henüz test edilmedi: geri bildirimler memnuniyetle karşılanır |
+
+Başka cihazlarla denedin mi? `easyswitch.py list` çıktısıyla bir issue aç.
+
+## Sorumluluk reddi
+
+Bu bağımsız bir topluluk projesidir. Logitech ile bir bağı yoktur ve Logitech tarafından onaylanmamıştır. "Logitech", "MX", "Easy-Switch", "Logi Options+" ve "Flow" Logitech'in ticari markalarıdır. Kullanım sorumluluğu kullanıcıya aittir.
+
+## Lisans
+
+[MIT](../LICENSE)

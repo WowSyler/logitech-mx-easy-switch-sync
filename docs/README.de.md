@@ -1,0 +1,105 @@
+# easy-switch-sync
+
+[English](../README.md) · [Türkçe](README.tr.md) · **Deutsch** · [Español](README.es.md) · [Français](README.fr.md)
+
+Drücke **Easy-Switch 1 / 2 / 3** auf deiner Logitech-Tastatur, und deine **Logitech-Maus wechselt mit**.
+
+Logitech-Tastaturen und -Mäuse lassen sich mit bis zu drei Computern koppeln, aber jedes Gerät wechselt einzeln: Du drückst die Kanaltaste auf der Tastatur und danach den Knopf unter der Maus. easy-switch-sync ist ein kleines Hintergrundprogramm, mit dem die Maus der Tastatur folgt, über die Tasten, die du schon kennst.
+
+- Keine neuen Tastenkürzel: Es nutzt die eigenen Easy-Switch-Tasten der Tastatur
+- Funktioniert mit Unifying- / Bolt-Empfänger und mit Bluetooth
+- Windows und macOS, auch gemischt (z. B. 2× Windows + 1× Mac)
+- Kein Konto, kein Netzwerk, keine Cloud; es spricht direkt mit den Geräten
+- Etwa 300 Zeilen Python, leicht zu lesen
+
+## Unterschied zu Logi Flow
+
+Logi Flow (in Logi Options+) wechselt, wenn du den Mauszeiger an den Bildschirmrand bewegst, und setzt voraus, dass alle Computer im selben Netzwerk sind. easy-switch-sync ist **tastenbasiert**: Du drückst die Kanaltaste, beide Geräte wechseln. Es wird kein Netzwerk verwendet. Du kannst beides gleichzeitig nutzen.
+
+## Voraussetzungen
+
+- Eine Logitech-Tastatur, deren Easy-Switch-Tasten an Software umgeleitet werden können. Getestet: MX Keys for Mac. Andere MX-Keys-Modelle funktionieren wahrscheinlich auch.
+- Eine Logitech-Maus mit Easy-Switch. Getestet: MX Master 3. Andere MX-Mäuse funktionieren wahrscheinlich auch.
+- Beide Geräte müssen auf jedem Computer mit **derselben Kanalnummer** gekoppelt sein. Zum Beispiel Computer A = Kanal 1 auf Tastatur und Maus, Computer B = Kanal 2 auf beiden.
+- Python 3.8+ (der Windows-Installer installiert es bei Bedarf)
+
+## Installation
+
+easy-switch-sync muss auf **jedem** Computer installiert sein, zwischen denen du wechselst. Den Wechselbefehl sendet immer der Computer, den du verlässt: Sobald die Maus mit Computer C verbunden ist, kann kein anderer Computer sie mehr erreichen.
+
+Führe den Befehl auf jedem Computer aus, während Tastatur und Maus mit ihm verbunden sind.
+
+**Windows** (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/install_windows.ps1 | iex
+```
+
+**macOS** (Terminal):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/install_mac.sh | bash
+```
+
+Der Installer lädt zwei Python-Dateien herunter, installiert die Bibliothek `hidapi`, startet das Programm und richtet den automatischen Start bei der Anmeldung ein. Am Ende listet er die gefundenen Geräte auf. Du solltest deine Tastatur und deine Maus sehen.
+
+> **macOS:** Wenn keine Geräte aufgelistet werden, öffne *Systemeinstellungen → Datenschutz & Sicherheit → Eingabeüberwachung*, füge `~/.easy-switch-sync/venv/bin/python3` hinzu (Cmd+Shift+G, um den Pfad einzugeben) und führe danach den `launchctl kickstart`-Befehl aus, den der Installer anzeigt.
+
+## Verwendung
+
+| Aktion | Ergebnis |
+|---|---|
+| Easy-Switch **1 / 2 / 3** auf der Tastatur | Maus und Tastatur wechseln auf diesen Kanal |
+| **Strg + Alt + Umschalt + 1 / 2 / 3** (nur Windows) | dasselbe, als Ausweich-Tastenkürzel |
+| `python easyswitch.py list` | Geräte und ihren aktuellen Kanal anzeigen |
+| `python easyswitch.py 2` | alles per Kommandozeile auf Kanal 2 schalten |
+
+Die Programmdateien liegen in `%LOCALAPPDATA%\EasySwitchSync` (Windows) und `~/.easy-switch-sync` (macOS).
+
+## Deinstallation
+
+**Windows:**
+
+```powershell
+irm https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/uninstall_windows.ps1 | iex
+```
+
+**macOS:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WowSyler/easy-switch-sync/main/uninstall_mac.sh | bash
+```
+
+## Fehlerbehebung
+
+- **Logdatei:** `~/easy_switch_sync.log` (Windows: `C:\Users\<Name>\easy_switch_sync.log`). Jeder Tastendruck und jeder Wechsel wird protokolliert.
+- **Nur die Tastatur hat gewechselt.** Das Programm läuft nicht auf dem Computer, den du verlassen hast, oder du hast die Taste direkt nach der Rückkehr der Tastatur gedrückt (die Tasten werden innerhalb von etwa einer Sekunde wieder erfasst). Prüfe die Logdatei auf diesem Computer.
+- **Die Geräte kamen sofort zurück.** Der Zielcomputer ist aus oder außer Reichweite. Die Geräte kehren von selbst zum letzten funktionierenden Kanal zurück. Das ist normales Logitech-Verhalten.
+- **Logi Options+** kann installiert bleiben. Das Programm prüft jede Antwort doppelt, daher stören sich die beiden nicht.
+- **Ein Gerät fehlt in `list`.** Bewege die Maus oder drücke eine Taste, um das Gerät aufzuwecken, und führe `list` erneut aus.
+
+## Funktionsweise
+
+Logitech-Geräte sprechen ein Protokoll namens HID++ 2.0. easy-switch-sync nutzt zwei seiner Funktionen:
+
+1. **Special Keys & Mouse Buttons (0x1B04).** Der Hintergrunddienst *leitet* die Easy-Switch-Tasten der Tastatur *um*, sodass die Tastatur den Tastendruck an die Software meldet, statt selbst zu wechseln.
+2. **Change Host (0x1814).** Bei einem Tastendruck sendet der Dienst „wechsle zu Kanal N“ zuerst an die Maus, dann an die Tastatur.
+
+Die Umleitung ist nur vorübergehend. Wenn das Programm beendet wird oder die Tastatur sich neu verbindet, funktionieren die Tasten wieder normal, die Tastatur kann also nie hängen bleiben.
+
+## Getestet mit
+
+| Gerät | Verbindung | Betriebssystem | Status |
+|---|---|---|---|
+| MX Keys for Mac + MX Master 3 | Unifying-Empfänger | Windows 11 | ✅ funktioniert |
+| Dieselben Geräte | Bluetooth | Windows / macOS | 🧪 noch nicht getestet: Rückmeldungen willkommen |
+
+Mit anderen Geräten ausprobiert? Bitte öffne ein Issue mit der Ausgabe von `easyswitch.py list`.
+
+## Haftungsausschluss
+
+Dies ist ein unabhängiges Community-Projekt. Es steht in keiner Verbindung zu Logitech und wird nicht von Logitech unterstützt. „Logitech“, „MX“, „Easy-Switch“, „Logi Options+“ und „Flow“ sind Marken von Logitech. Nutzung auf eigene Gefahr.
+
+## Lizenz
+
+[MIT](../LICENSE)
