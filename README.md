@@ -70,7 +70,7 @@ The program files live in `%LOCALAPPDATA%\EasySwitchSync` (Windows) and `~/.easy
 You install it once and never start it by hand again.
 
 - **Starts at login.** Windows: a Task Scheduler task named `EasySwitchSync`. macOS: a LaunchAgent.
-- **Restarts itself.** If it crashes it is started again within 1 minute on Windows and 10 seconds on macOS. If it is closed or killed on Windows, it comes back within 5 minutes.
+- **Restarts itself.** If it crashes, is closed or is killed, it is started again within 1 minute on Windows and 10 seconds on macOS. Internal errors are recovered within 2 seconds without restarting.
 - **Survives sleep, hibernate and reboots.** It also survives the keyboard disconnecting and reconnecting, and the keys are captured again automatically.
 - **Only one copy runs.** Starting it twice is harmless.
 - **No admin rights needed.**

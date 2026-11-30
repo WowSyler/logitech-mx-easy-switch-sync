@@ -70,7 +70,7 @@ Los archivos del programa están en `%LOCALAPPDATA%\EasySwitchSync` (Windows) y 
 Lo instalas una vez y no tienes que volver a iniciarlo a mano.
 
 - **Se inicia al iniciar sesión.** Windows: una tarea del Programador de tareas llamada `EasySwitchSync`. macOS: un LaunchAgent.
-- **Se reinicia solo.** Si falla, vuelve a arrancar en 1 minuto en Windows y en 10 segundos en macOS. Si se cierra en Windows, vuelve en 5 minutos.
+- **Se reinicia solo.** Si falla o se cierra, vuelve a arrancar en 1 minuto en Windows y en 10 segundos en macOS.
 - **Resiste la suspensión, la hibernación y los reinicios.** Si el teclado se desconecta y se vuelve a conectar, recupera las teclas automáticamente.
 - **Solo se ejecuta una copia.**
 - **No necesita permisos de administrador.**

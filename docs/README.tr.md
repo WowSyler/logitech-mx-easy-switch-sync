@@ -70,7 +70,7 @@ Program dosyaları `%LOCALAPPDATA%\EasySwitchSync` (Windows) ve `~/.easy-switch-
 Bir kez kurarsın, bir daha elle çalıştırman gerekmez.
 
 - **Oturum açılınca başlar.** Windows'ta `EasySwitchSync` adında bir Görev Zamanlayıcı görevi, macOS'ta bir LaunchAgent ile.
-- **Kendini yeniden başlatır.** Çökerse Windows'ta 1 dakika, macOS'ta 10 saniye içinde yeniden başlar. Windows'ta kapatılır veya sonlandırılırsa 5 dakika içinde geri gelir.
+- **Kendini yeniden başlatır.** Çökerse, kapatılırsa veya sonlandırılırsa Windows'ta 1 dakika, macOS'ta 10 saniye içinde yeniden başlar. İç hatalardan da 2 saniye içinde kendi kendine toparlanır.
 - **Uyku, hazırda bekletme ve yeniden başlatmalardan etkilenmez.** Klavyenin bağlantısı kopup geri geldiğinde de tuşları otomatik olarak yeniden yakalar.
 - **Tek kopya çalışır.** İki kez başlatmak sorun çıkarmaz.
 - **Yönetici izni gerekmez.**

@@ -70,7 +70,7 @@ Les fichiers du programme se trouvent dans `%LOCALAPPDATA%\EasySwitchSync` (Wind
 Installez-le une fois ; vous n'aurez plus jamais à le lancer à la main.
 
 - **Démarre à l'ouverture de session.** Windows : une tâche du Planificateur de tâches nommée `EasySwitchSync`. macOS : un LaunchAgent.
-- **Redémarre tout seul.** En cas de plantage, il repart en 1 minute sous Windows et en 10 secondes sous macOS. S'il est fermé sous Windows, il revient en 5 minutes.
+- **Redémarre tout seul.** S'il plante ou est fermé, il repart en 1 minute sous Windows et en 10 secondes sous macOS.
 - **Résiste à la veille, à la mise en veille prolongée et aux redémarrages.** Si le clavier se déconnecte puis se reconnecte, les touches sont recapturées automatiquement.
 - **Une seule copie tourne à la fois.**
 - **Aucun droit administrateur requis.**

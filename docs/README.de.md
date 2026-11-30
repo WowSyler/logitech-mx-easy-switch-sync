@@ -70,7 +70,7 @@ Die Programmdateien liegen in `%LOCALAPPDATA%\EasySwitchSync` (Windows) und `~/.
 Einmal installieren, nie wieder von Hand starten.
 
 - **Startet bei der Anmeldung.** Windows: eine Aufgabenplanung-Aufgabe namens `EasySwitchSync`. macOS: ein LaunchAgent.
-- **Startet sich selbst neu.** Nach einem Absturz läuft es unter Windows innerhalb von 1 Minute wieder, unter macOS innerhalb von 10 Sekunden. Wird es unter Windows beendet, ist es innerhalb von 5 Minuten zurück.
+- **Startet sich selbst neu.** Stürzt es ab oder wird es beendet, läuft es unter Windows innerhalb von 1 Minute wieder, unter macOS innerhalb von 10 Sekunden.
 - **Übersteht Standby, Ruhezustand und Neustarts.** Auch wenn die Tastatur die Verbindung trennt und wieder verbindet, werden die Tasten automatisch erneut übernommen.
 - **Es läuft immer nur eine Kopie.**
 - **Keine Administratorrechte nötig.**

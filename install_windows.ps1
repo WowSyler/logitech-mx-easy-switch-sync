@@ -43,20 +43,19 @@ foreach ($f in 'easyswitch.py', 'easyswitch_daemon.py') {
 
 # Start automatically with a Task Scheduler task (no admin rights needed):
 #  - at every login
-#  - restarted within 1 minute if it crashes
-#  - started again within 5 minutes if it was closed or killed
-#    (while it runs, the extra 5-minute triggers are ignored, so this costs nothing)
+#  - started again within 1 minute if it crashes, is closed or is killed
+#    (while it runs, the 1-minute triggers are ignored, so this costs nothing)
 if (Test-Path $Lnk) { Remove-Item $Lnk -Force }  # older versions used a Startup shortcut
 $daemon = Join-Path $Dir 'easyswitch_daemon.py'
 $me = "$env:USERDOMAIN\$env:USERNAME"
 $action = New-ScheduledTaskAction -Execute $pyw -Argument "`"$daemon`"" -WorkingDirectory $Dir
 $atLogon = New-ScheduledTaskTrigger -AtLogOn -User $me
-$every5 = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5)
+$watchdog = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 1)
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew -StartWhenAvailable `
     -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) -Priority 5
 $principal = New-ScheduledTaskPrincipal -UserId $me -LogonType Interactive -RunLevel Limited
-Register-ScheduledTask -TaskName $Task -Action $action -Trigger $atLogon, $every5 -Settings $settings `
+Register-ScheduledTask -TaskName $Task -Action $action -Trigger $atLogon, $watchdog -Settings $settings `
     -Principal $principal -Description 'Easy-Switch Sync for Logitech MX: the mouse follows the keyboard.' -Force | Out-Null
 Start-ScheduledTask -TaskName $Task
 
