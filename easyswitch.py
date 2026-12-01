@@ -126,33 +126,41 @@ def scan():
     return found
 
 
+def remember(entries):
+    """Add or update devices in the cache. Devices are never forgotten: one that is
+    on another computer right now is still sent the switch command (a send to an
+    absent device is simply ignored), so a switch never has to wait for a scan."""
+    known = {(e[0], e[1]): e for e in _cache}
+    for e in entries:
+        known[(e[0], e[1])] = e
+    _cache[:] = list(known.values())
+
+
 def refresh_cache():
-    global _cache
     found = scan()
-    if found:
-        _cache = found
+    remember(found)
     return found
 
 
 def switch_all(channel, log=print):
     """Move every known device to `channel` (1-3). Mice first, keyboard last."""
-    devices = sorted(_cache or refresh_cache(), key=lambda x: x[4])
-    handles, failed = {}, False
+    if not _cache:
+        refresh_cache()  # only on the very first switch, before any background scan
+    devices = sorted(list(_cache), key=lambda x: x[4])
+    handles = {}
     for path, idx, fi, name, _ in devices:
         msg = bytes([0x11, idx, fi, (1 << 4) | SWID, channel - 1]).ljust(20, b"\x00")
         try:
             if path not in handles:
-                handles[path] = hid.device()
-                handles[path].open_path(path)
+                h = hid.device()
+                h.open_path(path)
+                handles[path] = h
             handles[path].write(msg)  # no reply: the device leaves immediately
             log(f"{name} -> channel {channel}")
-        except OSError as e:
-            failed = True
-            log(f"{name}: send failed ({e})")
+        except OSError:  # a Bluetooth device that is on another computer right now
+            log(f"{name}: not on this computer, skipped")
     for h in handles.values():
         h.close()
-    if failed:
-        _cache.clear()
     return devices
 
 

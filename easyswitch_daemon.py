@@ -63,13 +63,30 @@ def log(msg):
         print(line, flush=True)
 
 
+_last_switch = [0.0, 0]  # time, channel
+
+
 def do_switch(channel):
     if not _switch_lock.acquire(blocking=False):
         return
     try:
+        t = time.time()
         es.switch_all(channel, log)
+        _last_switch[:] = [time.time(), channel]
+        if time.time() - t > 1:
+            log(f"switch took {time.time() - t:.1f} s")
     finally:
         _switch_lock.release()
+
+
+def note_return():
+    """Log when the keyboard comes back right after we sent it away: that means the
+    computer on the target channel did not accept it (off, asleep, or Bluetooth trouble)."""
+    since, channel = time.time() - _last_switch[0], _last_switch[1]
+    if channel and since < 120:
+        log(f"keyboard came back {since:.0f} s after switching to channel {channel}: "
+            f"the computer on channel {channel} did not accept it")
+    _last_switch[1] = 0
 
 
 def find_keyboard():
@@ -146,6 +163,7 @@ def watcher():
             h, idx, fi, name = kb
             divert(h, idx, fi)
             log(f"{name}: Easy-Switch keys captured")
+            note_return()
             last_check, last_scan = time.time(), 0.0
             while True:
                 r = h.read(20, 1000)
