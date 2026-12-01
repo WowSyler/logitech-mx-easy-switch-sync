@@ -146,7 +146,8 @@ Diversion is temporary. When the program stops or the keyboard reconnects, the k
 | Device | Connection | OS | Status |
 |---|---|---|---|
 | MX Keys for Mac + MX Master 3 | Unifying receiver | Windows 11 | ✅ working |
-| Same devices | Bluetooth | Windows / macOS | 🧪 not tested yet: reports welcome |
+| Same devices | Bluetooth | Windows 11 | ✅ working |
+| Same devices | Bluetooth | macOS | 🧪 not tested yet: reports welcome |
 
 Tried it with other devices? Please open an issue with the output of `easyswitch.py list`.
 

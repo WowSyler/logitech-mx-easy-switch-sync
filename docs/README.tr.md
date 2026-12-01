@@ -146,7 +146,8 @@ Yönlendirme geçicidir. Program durunca veya klavye yeniden bağlanınca tuşla
 | Cihaz | Bağlantı | İşletim sistemi | Durum |
 |---|---|---|---|
 | MX Keys for Mac + MX Master 3 | Unifying alıcı | Windows 11 | ✅ çalışıyor |
-| Aynı cihazlar | Bluetooth | Windows / macOS | 🧪 henüz test edilmedi: geri bildirimler memnuniyetle karşılanır |
+| Aynı cihazlar | Bluetooth | Windows 11 | ✅ çalışıyor |
+| Aynı cihazlar | Bluetooth | macOS | 🧪 henüz test edilmedi: geri bildirimler memnuniyetle karşılanır |
 
 Başka cihazlarla denedin mi? `easyswitch.py list` çıktısıyla bir issue aç.
 
