@@ -170,20 +170,31 @@ def watcher():
             log(f"{name}: Easy-Switch keys captured")
             note_return()
             last_check, last_scan = time.time(), 0.0
+            pending = None  # (channel, time pressed): switch when the key is released
             while True:
-                r = h.read(20, 1000)
+                r = h.read(20, 100 if pending else 1000)
                 now = time.time()
                 # keep the device list fresh so a switch never has to scan
                 if now - last_scan > 60 or (len(es._cache) < 2 and now - last_scan > 10):
                     last_scan = now
                     threading.Thread(target=es.refresh_cache, daemon=True).start()
                 if r and r[0] == 0x11 and r[1] == idx and r[2] == fi and r[3] == 0x00:
-                    for i in range(4, 12, 2):
-                        channel = EASY_SWITCH_CIDS.get((r[i] << 8) | r[i + 1])
-                        if channel:
-                            log(f"Easy-Switch {channel} pressed")
-                            do_switch(channel)
-                            break
+                    held = {EASY_SWITCH_CIDS.get((r[i] << 8) | r[i + 1]) for i in range(4, 12, 2)}
+                    held.discard(None)
+                    if pending and pending[0] not in held:  # key released: switch now
+                        log(f"Easy-Switch {pending[0]} released")
+                        do_switch(pending[0])
+                        pending = None
+                    elif not pending and held:
+                        pending = (min(held), now)
+                        log(f"Easy-Switch {pending[0]} pressed")
+                # Switching while the key is still held down can make the keyboard
+                # reconnect to this computer to report the release, so we wait for the
+                # release; if it never arrives, switch after 1 s anyway.
+                if pending and now - pending[1] > 1.0:
+                    log(f"Easy-Switch {pending[0]} held, switching")
+                    do_switch(pending[0])
+                    pending = None
                 # diversion is reset when the keyboard reconnects: re-apply every 3 s
                 if now - last_check > 3 and now - _last_switch[0] > 3:
                     if not ping(h, idx, 400):
