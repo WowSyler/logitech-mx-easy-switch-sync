@@ -247,6 +247,12 @@ def supervised(fn):
 
 def main():
     log(f"started ({sys.platform}, pid {os.getpid()})")
+    if not es.MACOS_SHARED:
+        # holding the keyboard open in exclusive mode would block typing: do nothing
+        log("ERROR: this hidapi build cannot open devices in shared mode on macOS; "
+            "not capturing the keyboard. Please open an issue with this log line.")
+        while True:
+            time.sleep(3600)
     threading.Thread(target=supervised(watcher), daemon=True).start()
     if sys.platform == "win32":
         windows_hotkeys()

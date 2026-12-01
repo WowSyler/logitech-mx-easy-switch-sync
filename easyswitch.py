@@ -24,6 +24,24 @@ _req_lock = threading.Lock()
 _cache = []  # (path, idx, feature_index, name, is_keyboard)
 
 
+def _macos_shared_open():
+    """On macOS, hidapi opens devices in exclusive ("seize") mode by default, which
+    would stop the keyboard from typing while we hold it open. Switch to shared mode.
+    hid_init() resets the mode, so make sure it has run first (enumerate calls it)."""
+    if sys.platform != "darwin":
+        return True
+    try:
+        import ctypes
+        hid.enumerate(LOGI_VID, 0)
+        ctypes.CDLL(hid.__file__).hid_darwin_set_open_exclusive(0)
+        return True
+    except (OSError, AttributeError):
+        return False
+
+
+MACOS_SHARED = _macos_shared_open()
+
+
 def open_hidpp_long():
     """Open every HID++ long-report (0x11) interface: receivers and Bluetooth devices."""
     handles = []

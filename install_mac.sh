@@ -42,6 +42,11 @@ echo ""
 echo "Devices found on this computer:"
 "$DIR/venv/bin/python3" "$DIR/easyswitch.py" list || true
 launchctl load "$PLIST"
+sleep 3
+if grep -q "ERROR" "$HOME/easy_switch_sync.log" 2>/dev/null; then
+  echo ""
+  grep "ERROR" "$HOME/easy_switch_sync.log" | tail -1
+fi
 echo ""
 echo "Installed. Press Easy-Switch 1/2/3 on your keyboard - the mouse now follows."
 echo "Log file: ~/easy_switch_sync.log"
