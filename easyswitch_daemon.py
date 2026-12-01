@@ -83,7 +83,7 @@ def note_return():
     """Log when the keyboard comes back right after we sent it away: that means the
     computer on the target channel did not accept it (off, asleep, or Bluetooth trouble)."""
     since, channel = time.time() - _last_switch[0], _last_switch[1]
-    if channel and since < 120:
+    if channel and since < 20:
         log(f"keyboard came back {since:.0f} s after switching to channel {channel}: "
             f"the computer on channel {channel} did not accept it")
     _last_switch[1] = 0
@@ -123,6 +123,11 @@ def ping(h, idx, timeout_ms):
 def wait_for_keyboard(known, seconds=60):
     """Poll the known keyboard every ~0.5 s until it is back on this computer."""
     path, idx = known[0], known[1]
+    # leave the keyboard alone while it connects to the other computer:
+    # talking to it during the hand-over can pull it back here
+    quiet = _last_switch[0] + 3 - time.time()
+    if quiet > 0:
+        time.sleep(quiet)
     deadline = time.time() + seconds
     while time.time() < deadline:
         try:
@@ -135,7 +140,7 @@ def wait_for_keyboard(known, seconds=60):
             while time.time() < deadline:
                 if ping(h, idx, 300):
                     return h
-                time.sleep(0.2)
+                time.sleep(0.7)
         except OSError:
             pass
         try:
@@ -180,7 +185,7 @@ def watcher():
                             do_switch(channel)
                             break
                 # diversion is reset when the keyboard reconnects: re-apply every 3 s
-                if now - last_check > 3:
+                if now - last_check > 3 and now - _last_switch[0] > 3:
                     if not ping(h, idx, 400):
                         raise ConnectionError("keyboard left this computer")
                     divert(h, idx, fi)
