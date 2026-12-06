@@ -137,7 +137,7 @@ Die Umleitung ist nur vorübergehend. Wenn das Programm beendet wird oder die Ta
 |---|---|---|---|
 | MX Keys for Mac + MX Master 3 | Unifying-Empfänger | Windows 11 | ✅ funktioniert |
 | Dieselben Geräte | Bluetooth | Windows 11 | ✅ funktioniert |
-| Dieselben Geräte | Bluetooth | macOS | 🧪 noch nicht getestet: Rückmeldungen willkommen |
+| Dieselben Geräte | Bluetooth | macOS | ✅ funktioniert |
 
 Mit anderen Geräten ausprobiert? Bitte öffne ein Issue mit der Ausgabe von `easyswitch.py list`.
 

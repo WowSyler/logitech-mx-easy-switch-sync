@@ -137,7 +137,7 @@ La redirection est temporaire. Si le programme s'arrête ou si le clavier se rec
 |---|---|---|---|
 | MX Keys for Mac + MX Master 3 | Récepteur Unifying | Windows 11 | ✅ fonctionne |
 | Mêmes appareils | Bluetooth | Windows 11 | ✅ fonctionne |
-| Mêmes appareils | Bluetooth | macOS | 🧪 pas encore testé : retours bienvenus |
+| Mêmes appareils | Bluetooth | macOS | ✅ fonctionne |
 
 Vous l'avez essayé avec d'autres appareils ? Ouvrez une issue avec la sortie de `easyswitch.py list`.
 

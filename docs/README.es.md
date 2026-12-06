@@ -137,7 +137,7 @@ El desvío es temporal. Si el programa se detiene o el teclado se vuelve a conec
 |---|---|---|---|
 | MX Keys for Mac + MX Master 3 | Receptor Unifying | Windows 11 | ✅ funciona |
 | Los mismos dispositivos | Bluetooth | Windows 11 | ✅ funciona |
-| Los mismos dispositivos | Bluetooth | macOS | 🧪 aún sin probar: se agradecen los informes |
+| Los mismos dispositivos | Bluetooth | macOS | ✅ funciona |
 
 ¿Lo has probado con otros dispositivos? Abre un issue con la salida de `easyswitch.py list`.
 
